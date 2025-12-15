@@ -1,0 +1,9 @@
+{
+  "name": "back-end",
+  "private": true,
+  "scripts": {
+    "migrations:sync": "node scripts/sync-migrations.cjs",
+    "supabase:push": "supabase db push --db-url $SUPABASE_DB_URL"
+  }
+}
+

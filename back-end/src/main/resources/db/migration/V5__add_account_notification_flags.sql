@@ -1,0 +1,21 @@
+-- Add notification preference flags to accounts
+ALTER TABLE Accounts
+    ADD COLUMN notifications_enabled BOOLEAN NOT NULL DEFAULT TRUE;
+
+ALTER TABLE Accounts
+    ADD COLUMN email_notifications_enabled BOOLEAN NOT NULL DEFAULT TRUE;
+
+DROP TABLE IF EXISTS Notifications;
+
+CREATE TABLE IF NOT EXISTS Notifications (
+    ID BIGSERIAL PRIMARY KEY,
+    AccountID INT NOT NULL,
+    Type VARCHAR(50) NOT NULL,
+    Title VARCHAR(255) NOT NULL,
+    Body TEXT NOT NULL,
+    EventID INT,
+    IsRead BOOLEAN NOT NULL DEFAULT FALSE,
+    CreatedTime TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (AccountID) REFERENCES Accounts(ID),
+    FOREIGN KEY (EventID) REFERENCES Events(ID) ON DELETE SET NULL
+);
